@@ -1,0 +1,87 @@
+# ========================================
+# AI Callbot 필수 패키지 목록
+# ========================================
+# 설치 방법: pip install -r requirements.txt
+
+# ========================================
+# 웹 프레임워크
+# ========================================
+# FastAPI: Python 비동기 웹 프레임워크
+# - 왜 사용? 빠른 성능, 자동 API 문서화, 타입 힌트 지원
+fastapi==0.109.0
+
+# Uvicorn: ASGI 서버 (FastAPI를 실행하기 위한 서버)
+# - [standard] 옵션: 성능 최적화 패키지 포함
+uvicorn[standard]==0.27.0
+
+# Pydantic: 데이터 검증 및 설정 관리
+# - FastAPI의 핵심 의존성
+pydantic==2.5.3
+
+# Pydantic Settings: 환경 변수 관리용
+# - .env 파일에서 설정값을 읽어와 타입 검증
+pydantic-settings==2.1.0
+
+# ========================================
+# 데이터베이스
+# ========================================
+# SQLAlchemy: ORM (Object-Relational Mapping)
+# - Python 객체로 데이터베이스를 다룰 수 있게 해줌
+# - 비동기 처리 지원
+sqlalchemy==2.0.25
+
+# aiosqlite: SQLite 비동기 드라이버
+# - 로컬 개발환경에서 사용 (파일 기반 DB)
+# - 별도 DB 서버 설치 불필요
+aiosqlite==0.19.0
+
+# asyncpg: PostgreSQL 비동기 드라이버
+# - 운영(Production) 환경에서 사용
+# - 높은 성능과 안정성
+asyncpg==0.29.0
+
+# ========================================
+# AI / LLM
+# ========================================
+# OpenAI: OpenAI API 공식 SDK
+# - GPT-4o: AI 응대 (대화 생성)
+# - Whisper: STT (음성 → 텍스트)
+# - TTS: 텍스트 → 음성
+openai==1.10.0
+
+# ========================================
+# 통신 공급자 (Communication Providers)
+# Multi-Provider 전략: 음성(Twilio) + 메시징(NHN Cloud)
+# ========================================
+
+# --- Voice Provider (음성 통화) ---
+# Twilio: 인바운드/아웃바운드 통화 처리
+# - 전화 수신 (Inbound Call)
+# - 전화 발신 (Outbound Call)
+# - IVR (Interactive Voice Response) 구현
+# - DTMF 입력 감지 (키패드 0~9, *, # 입력)
+# - TwiML: XML 기반 통화 흐름 제어 언어
+# - Webhook 기반 실시간 처리
+# 추후 한국 통신사 API로 교체 가능하도록 추상화 계층 설계
+twilio==8.11.1
+
+# --- Messaging Provider (문자/알림톡) ---
+# NHN Cloud: SMS, 알림톡, 친구톡 발송
+# 주의: NHN Cloud는 공식 Python SDK가 pip에 없습니다
+# REST API를 직접 호출하여 사용합니다
+# 문서: https://docs.nhncloud.com/ko/Notification/SMS/ko/api-guide/
+
+# httpx: 비동기 HTTP 클라이언트
+# - NHN Cloud REST API 호출용
+# - requests의 비동기 버전
+# - async/await 지원으로 FastAPI와 호환성 좋음
+httpx==0.26.0
+
+# ========================================
+# 유틸리티
+# ========================================
+# python-dotenv: .env 파일 로드
+# - 환경 변수를 파일로 관리
+# - 보안 정보(API 키 등)를 코드에서 분리
+python-dotenv==1.0.0
+
